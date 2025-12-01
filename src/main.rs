@@ -1,3 +1,7 @@
+use lalrpop_util::lalrpop_mod;
+
+lalrpop_mod!(lox);
+
 fn main() {
     println!("Hello, world!");
 }
