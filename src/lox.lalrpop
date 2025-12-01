@@ -1,6 +1,12 @@
+use crate::ast::*;
+
 grammar;
 
-pub Bool: bool = {
+pub Primary: Primary = {
+    Bool => Primary::Bool(<>)
+};
+
+Bool: bool = {
     "true" => true,
     "false" => false,
 };
