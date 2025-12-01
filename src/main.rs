@@ -13,8 +13,18 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
+    use crate::*;
+    use crate::ast::*;
+
     #[test]
-    fn meh() {
-        assert!(false)
+    fn true_() {
+        let parser = lox::PrimaryParser::new();
+        assert_eq!(Primary::Bool(true), parser.parse("true").unwrap());
+    }
+
+    #[test]
+    fn false_() {
+        let parser = lox::PrimaryParser::new();
+        assert_eq!(Primary::Bool(false), parser.parse("false").unwrap());
     }
 }
