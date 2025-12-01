@@ -10,3 +10,11 @@ fn main() {
     println!("{:?}", parser.parse("true"));
     println!("{:?}", parser.parse("false"));
 }
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn meh() {
+        assert!(false)
+    }
+}
