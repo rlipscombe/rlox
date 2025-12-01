@@ -3,8 +3,11 @@ use crate::ast::*;
 grammar;
 
 pub Primary: Primary = {
+    Nil => Primary::Nil,
     Bool => Primary::Bool(<>)
 };
+
+Nil = "nil";
 
 Bool: bool = {
     "true" => true,

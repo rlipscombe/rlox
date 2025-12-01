@@ -27,4 +27,10 @@ mod tests {
         let parser = lox::PrimaryParser::new();
         assert_eq!(Primary::Bool(false), parser.parse("false").unwrap());
     }
+
+    #[test]
+    fn nil() {
+        let parser = lox::PrimaryParser::new();
+        assert_eq!(Primary::Nil, parser.parse("nil").unwrap());
+    }
 }

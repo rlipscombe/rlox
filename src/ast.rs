@@ -1,4 +1,5 @@
 #[derive(Debug, PartialEq)]
-pub enum Primary{
-    Bool(bool)
+pub enum Primary {
+    Nil,
+    Bool(bool),
 }
