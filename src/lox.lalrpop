@@ -1,0 +1,6 @@
+grammar;
+
+pub Bool: bool = {
+    "true" => true,
+    "false" => false,
+};
