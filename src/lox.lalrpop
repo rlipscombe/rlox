@@ -1,10 +1,12 @@
+use std::str::FromStr;
 use crate::ast::*;
 
 grammar;
 
 pub Primary: Primary = {
     Nil => Primary::Nil,
-    Bool => Primary::Bool(<>)
+    Bool => Primary::Bool(<>),
+    Number => Primary::Number(<>),
 };
 
 Nil = "nil";
@@ -13,3 +15,7 @@ Bool: bool = {
     "true" => true,
     "false" => false,
 };
+
+// `Num` is 1 or more decimal digits, optionally followed by a decimal point and one or more decimal digits.
+// In particular -- unlike Rust -- `.1` and `1.` are _not_ valid `Num` tokens.
+Number: f64 = r"[0-9]+(\.[0-9]+)?" => f64::from_str(<>).unwrap();

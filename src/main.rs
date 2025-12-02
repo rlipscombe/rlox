@@ -33,4 +33,19 @@ mod tests {
         let parser = lox::PrimaryParser::new();
         assert_eq!(parser.parse("nil").unwrap(), Primary::Nil);
     }
+
+    #[test]
+    fn positive_numbers() {
+        let parser = lox::PrimaryParser::new();
+        assert_eq!(parser.parse("0").unwrap(), Primary::Number(0f64));
+        assert_eq!(parser.parse("42").unwrap(), Primary::Number(42f64));
+        assert_eq!(parser.parse("12.34").unwrap(), Primary::Number(12.34));
+    }
+
+    #[test]
+    fn not_numbers() {
+        let parser = lox::PrimaryParser::new();
+        assert!(parser.parse(".0").is_err());
+        assert!(parser.parse("0.").is_err());
+    }
 }
