@@ -19,18 +19,18 @@ mod tests {
     #[test]
     fn true_() {
         let parser = lox::PrimaryParser::new();
-        assert_eq!(Primary::Bool(true), parser.parse("true").unwrap());
+        assert_eq!(parser.parse("true").unwrap(), Primary::Bool(true));
     }
 
     #[test]
     fn false_() {
         let parser = lox::PrimaryParser::new();
-        assert_eq!(Primary::Bool(false), parser.parse("false").unwrap());
+        assert_eq!(parser.parse("false").unwrap(), Primary::Bool(false));
     }
 
     #[test]
     fn nil() {
         let parser = lox::PrimaryParser::new();
-        assert_eq!(Primary::Nil, parser.parse("nil").unwrap());
+        assert_eq!(parser.parse("nil").unwrap(), Primary::Nil);
     }
 }
