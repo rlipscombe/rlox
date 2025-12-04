@@ -3,10 +3,11 @@ use crate::ast::*;
 
 grammar;
 
-pub Primary: Primary = {
+pub Primary: Primary<'input> = {
     Nil => Primary::Nil,
     Bool => Primary::Bool(<>),
     Number => Primary::Number(<>),
+    String => Primary::String(<>),
 };
 
 Nil = "nil";
@@ -19,3 +20,8 @@ Bool: bool = {
 // `Number` is 1 or more decimal digits, optionally followed by a decimal point and one or more decimal digits.
 // In particular -- unlike Rust -- `.1` and `1.` are _not_ valid `Number` tokens.
 Number: f64 = r"[0-9]+(\.[0-9]+)?" => f64::from_str(<>).unwrap();
+
+// A literal string is a quote, followed by zero-or-more non-quote characters, followed by a terminating quote.
+// We don't want the surrounding quotes. We use a string slice.
+// We don't support escape characters or Rust-style raw string literals.
+String: &'input str = <s:r#""[^"]*""#> => &s[1..s.len() - 1];

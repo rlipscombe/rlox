@@ -48,4 +48,11 @@ mod tests {
         assert!(parser.parse(".0").is_err());
         assert!(parser.parse("0.").is_err());
     }
+
+    #[test]
+    fn strings() {
+        let parser = lox::PrimaryParser::new();
+        assert_eq!(parser.parse(r#""""#).unwrap(), Primary::String(""));
+        assert_eq!(parser.parse(r#""hello""#).unwrap(), Primary::String("hello"));
+    }
 }
