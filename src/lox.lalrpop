@@ -3,11 +3,13 @@ use crate::ast::*;
 
 grammar;
 
-pub Primary: Primary<'input> = {
-    Nil => Primary::Nil,
-    Bool => Primary::Bool(<>),
-    Number => Primary::Number(<>),
-    String => Primary::String(<>),
+pub Expression = Primary;
+
+Primary: Expression<'input> = {
+    Nil => Expression::Nil,
+    Bool => Expression::Bool(<>),
+    Number => Expression::Number(<>),
+    String => Expression::String(<>),
 };
 
 Nil = "nil";

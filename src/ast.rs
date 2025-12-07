@@ -1,5 +1,5 @@
 #[derive(Debug, PartialEq)]
-pub enum Primary<'input> {
+pub enum Expression<'input> {
     Nil,
     Bool(bool),
     Number(f64),

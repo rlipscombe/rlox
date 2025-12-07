@@ -5,7 +5,7 @@ lalrpop_mod!(lox);
 mod ast;
 
 fn main() {
-    let parser = lox::PrimaryParser::new();
+    let parser = lox::ExpressionParser::new();
 
     println!("{:?}", parser.parse("true"));
     println!("{:?}", parser.parse("false"));
@@ -18,41 +18,41 @@ mod tests {
 
     #[test]
     fn true_() {
-        let parser = lox::PrimaryParser::new();
-        assert_eq!(parser.parse("true").unwrap(), Primary::Bool(true));
+        let parser = lox::ExpressionParser::new();
+        assert_eq!(parser.parse("true").unwrap(), Expression::Bool(true));
     }
 
     #[test]
     fn false_() {
-        let parser = lox::PrimaryParser::new();
-        assert_eq!(parser.parse("false").unwrap(), Primary::Bool(false));
+        let parser = lox::ExpressionParser::new();
+        assert_eq!(parser.parse("false").unwrap(), Expression::Bool(false));
     }
 
     #[test]
     fn nil() {
-        let parser = lox::PrimaryParser::new();
-        assert_eq!(parser.parse("nil").unwrap(), Primary::Nil);
+        let parser = lox::ExpressionParser::new();
+        assert_eq!(parser.parse("nil").unwrap(), Expression::Nil);
     }
 
     #[test]
     fn positive_numbers() {
-        let parser = lox::PrimaryParser::new();
-        assert_eq!(parser.parse("0").unwrap(), Primary::Number(0f64));
-        assert_eq!(parser.parse("42").unwrap(), Primary::Number(42f64));
-        assert_eq!(parser.parse("12.34").unwrap(), Primary::Number(12.34));
+        let parser = lox::ExpressionParser::new();
+        assert_eq!(parser.parse("0").unwrap(), Expression::Number(0f64));
+        assert_eq!(parser.parse("42").unwrap(), Expression::Number(42f64));
+        assert_eq!(parser.parse("12.34").unwrap(), Expression::Number(12.34));
     }
 
     #[test]
     fn not_numbers() {
-        let parser = lox::PrimaryParser::new();
+        let parser = lox::ExpressionParser::new();
         assert!(parser.parse(".0").is_err());
         assert!(parser.parse("0.").is_err());
     }
 
     #[test]
     fn strings() {
-        let parser = lox::PrimaryParser::new();
-        assert_eq!(parser.parse(r#""""#).unwrap(), Primary::String(""));
-        assert_eq!(parser.parse(r#""hello""#).unwrap(), Primary::String("hello"));
+        let parser = lox::ExpressionParser::new();
+        assert_eq!(parser.parse(r#""""#).unwrap(), Expression::String(""));
+        assert_eq!(parser.parse(r#""hello""#).unwrap(), Expression::String("hello"));
     }
 }
