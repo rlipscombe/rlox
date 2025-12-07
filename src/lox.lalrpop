@@ -3,7 +3,13 @@ use crate::ast::*;
 
 grammar;
 
-pub Expression = Primary;
+pub Expression = Unary;
+
+Unary = {
+    "!" <expr: Unary> => Expression::Not(Box::new(expr)),
+    "-" <expr: Unary> => Expression::Negate(Box::new(expr)),
+    Primary
+};
 
 Primary: Expression<'input> = {
     Nil => Expression::Nil,

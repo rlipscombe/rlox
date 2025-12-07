@@ -3,6 +3,7 @@ use lalrpop_util::lalrpop_mod;
 lalrpop_mod!(lox);
 
 mod ast;
+mod evaluate;
 
 fn main() {
     let parser = lox::ExpressionParser::new();
@@ -13,8 +14,9 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use crate::*;
     use crate::ast::*;
+    use crate::evaluate::*;
+    use crate::*;
 
     #[test]
     fn true_() {
@@ -53,6 +55,51 @@ mod tests {
     fn strings() {
         let parser = lox::ExpressionParser::new();
         assert_eq!(parser.parse(r#""""#).unwrap(), Expression::String(""));
-        assert_eq!(parser.parse(r#""hello""#).unwrap(), Expression::String("hello"));
+        assert_eq!(
+            parser.parse(r#""hello""#).unwrap(),
+            Expression::String("hello")
+        );
+    }
+
+    #[test]
+    fn not() {
+        let parser = lox::ExpressionParser::new();
+        assert_eq!(
+            parser.parse("!false").unwrap(),
+            Expression::Not(Box::new(Expression::Bool(false)))
+        );
+        assert_eq!(
+            parser.parse("!true").unwrap(),
+            Expression::Not(Box::new(Expression::Bool(true)))
+        );
+    }
+
+    #[test]
+    fn eval_not_false() {
+        let parser = lox::ExpressionParser::new();
+        let expr = parser.parse("!false").unwrap();
+        assert_eq!(evaluate(expr), Expression::Bool(true));
+    }
+
+    #[test]
+    fn eval_not_true() {
+        let parser = lox::ExpressionParser::new();
+        let expr = parser.parse("!true").unwrap();
+        assert_eq!(evaluate(expr), Expression::Bool(false));
+    }
+
+    #[test]
+    fn eval_not_not_true() {
+        let parser = lox::ExpressionParser::new();
+        let expr = parser.parse("!!true").unwrap();
+        assert_eq!(evaluate(expr), Expression::Bool(true));
+    }
+
+    #[test]
+    fn negation() {
+        let parser = lox::ExpressionParser::new();
+        let expr = parser.parse("-42").unwrap();
+        assert_eq!(expr, Expression::Negate(Box::new(Expression::Number(42.0))));
+        assert_eq!(evaluate(expr), Expression::Number(-42.0));
     }
 }
